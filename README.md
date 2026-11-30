@@ -1,4 +1,10 @@
-# ZeroGallery
+<p align="center"><img src="store/icon.png" width="96" alt="Icono de ZeroGallery"></p>
+
+<h1 align="center">ZeroGallery</h1>
+
+<p align="center"><b>Galería de fotos y vídeos para el M5Stack Cardputer Zero, que también los manda a la tele</b><br>En el lanzador del aparato se llama <b>Gallery</b>.</p>
+
+<p align="center"><img alt="versión: 0.8.0" src="https://img.shields.io/badge/versi%C3%B3n-0.8.0-2E7D32"> <img alt="Cardputer Zero: Debian 13" src="https://img.shields.io/badge/Cardputer%20Zero-Debian%2013-E4002B?logo=debian&logoColor=white"> <img alt="LVGL: 9.5" src="https://img.shields.io/badge/LVGL-9.5-1F6FEB"> <img alt="tienda: CardputerZero" src="https://img.shields.io/badge/tienda-CardputerZero-555555"></p>
 
 Galería de fotos y vídeos para el [M5Stack Cardputer Zero](https://docs.m5stack.com/): se elige
 una carpeta y se pasan sus fotos y vídeos a pantalla completa con las flechas del teclado.
@@ -156,7 +162,7 @@ en él las flechas pasan al fichero anterior o siguiente, como en una foto.
 
 ## Instalar
 
-Hace falta el `.deb` (ver más abajo cómo se compila). En el aparato:
+La forma más fácil es la **tienda de apps** del propio Cardputer Zero. También se puede bajar el `.deb` de la última versión de **[Releases](../../releases/latest)** (o compilarlo, ver más abajo) e instalarlo:
 
 ```sh
 scp dist/ZeroGallery_*_arm64.deb pi@<ip-del-cardputer>:
