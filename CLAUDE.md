@@ -249,6 +249,9 @@ Convenciones del aparato que la app respeta (documentadas en `CardputerZero/laun
 
 ## Estado
 
+**Probado (1-dic-2026):** Bruno da por bueno todo lo pendiente de ZeroGallery, Bluetooth y volumen incluidos: deja de constar como
+«sin probar» lo de abajo.
+
 - **0.8.0 (27-nov-2026)**: la tecla A también lista los **aparatos USB y Bluetooth** de PipeWire
   por su nombre (Speaker → Headphones → HDMI → cada aparato → Speaker). Bruno lo pidió el 26-nov
   («¿saca el sonido por USB y Bluetooth?»).
