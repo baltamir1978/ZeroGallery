@@ -252,6 +252,10 @@ Convenciones del aparato que la app respeta (documentadas en `CardputerZero/laun
 **Probado (1-dic-2026):** Bruno da por bueno todo lo pendiente de ZeroGallery, Bluetooth y volumen incluidos: deja de constar como
 «sin probar» lo de abajo.
 
+- **0.8.1 (21-dic-2026)**: mientras corre un vídeo en la pantalla del aparato (no un GIF, ni en
+  pausa, ni mandando al HDMI o a la tele) existe `$XDG_RUNTIME_DIR/zeropower-keep-screen` con el
+  PID (`KeepScreenOn` en `media_player.cpp`); zeropowerd ≥ 0.2.3 no apaga la pantalla por tiempo
+  mientras tanto. Antes, con «Screen timeout» de ZeroPower, un vídeo se quedaba a oscuras al minuto.
 - **0.8.0 (27-nov-2026)**: la tecla A también lista los **aparatos USB y Bluetooth** de PipeWire
   por su nombre (Speaker → Headphones → HDMI → cada aparato → Speaker). Bruno lo pidió el 26-nov
   («¿saca el sonido por USB y Bluetooth?»).

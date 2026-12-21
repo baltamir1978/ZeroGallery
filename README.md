@@ -4,7 +4,7 @@
 
 <p align="center"><b>Galería de fotos y vídeos para el M5Stack Cardputer Zero, que también los manda a la tele</b><br>En el lanzador del aparato se llama <b>Gallery</b>.</p>
 
-<p align="center"><img alt="versión: 0.8.0" src="https://img.shields.io/badge/versi%C3%B3n-0.8.0-2E7D32"> <img alt="Cardputer Zero: Debian 13" src="https://img.shields.io/badge/Cardputer%20Zero-Debian%2013-E4002B?logo=debian&logoColor=white"> <img alt="LVGL: 9.5" src="https://img.shields.io/badge/LVGL-9.5-1F6FEB"> <img alt="tienda: CardputerZero" src="https://img.shields.io/badge/tienda-CardputerZero-555555"></p>
+<p align="center"><img alt="versión: 0.8.1" src="https://img.shields.io/badge/versi%C3%B3n-0.8.1-2E7D32"> <img alt="Cardputer Zero: Debian 13" src="https://img.shields.io/badge/Cardputer%20Zero-Debian%2013-E4002B?logo=debian&logoColor=white"> <img alt="LVGL: 9.5" src="https://img.shields.io/badge/LVGL-9.5-1F6FEB"> <img alt="tienda: CardputerZero" src="https://img.shields.io/badge/tienda-CardputerZero-555555"></p>
 
 Galería de fotos y vídeos para el [M5Stack Cardputer Zero](https://docs.m5stack.com/): se elige
 una carpeta y se pasan sus fotos y vídeos a pantalla completa con las flechas del teclado.
@@ -218,6 +218,9 @@ tests/                       pruebas de src/model (con la descripción real de u
 - La lista sólo crea las seis filas que caben en pantalla, tenga la carpeta las fotos que tenga.
 
 ## Estado
+
+**0.8.1 (21-dic-2026)** — con ZeroPower 0.2.3 o posterior, la pantalla ya no se apaga por tiempo
+en mitad de un vídeo (en pausa o al acabar, sí).
 
 **0.8.0 (27-nov-2026)** — `A` también saca el sonido por aparatos USB y Bluetooth (una tarjeta
 de sonido, unos cascos, un altavoz), que salen por su nombre; el volumen va al elegido. Probado

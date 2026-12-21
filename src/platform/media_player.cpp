@@ -19,6 +19,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <functional>
+#include <optional>
 #include <thread>
 
 #include <fcntl.h>
@@ -584,6 +585,45 @@ static double video_fps(const std::string& path) {
     return gallery::screen_video_fps(average > 0.0 ? average : nominal);
 }
 
+namespace {
+
+// Mientras un vídeo corre en la pantalla del aparato se le pide a ZeroPower que no la apague por
+// tiempo: se mira sin tocar teclas. Es un fichero con nuestro PID en $XDG_RUNTIME_DIR que
+// zeropowerd (≥ 0.2.3) lee; si no está instalado, no pasa nada. En pausa, acabado o al salir se
+// borra, y si la galería muere, ZeroPower ve que el PID ya no existe.
+class KeepScreenOn {
+public:
+    KeepScreenOn() {
+        const char* run = std::getenv("XDG_RUNTIME_DIR");
+        if (!run || !*run) {
+            return;
+        }
+        path_ = std::string(run) + "/zeropower-keep-screen";
+        const int fd = ::open(path_.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+        if (fd < 0) {
+            path_.clear();
+            return;
+        }
+        const std::string text = std::to_string(getpid()) + "\n";
+        if (::write(fd, text.data(), text.size()) < 0) {
+            // Sin el PID dentro ZeroPower no le hace caso: nada que hacer.
+        }
+        ::close(fd);
+    }
+    ~KeepScreenOn() {
+        if (!path_.empty()) {
+            ::unlink(path_.c_str());
+        }
+    }
+    KeepScreenOn(const KeepScreenOn&) = delete;
+    KeepScreenOn& operator=(const KeepScreenOn&) = delete;
+
+private:
+    std::string path_;
+};
+
+} // namespace
+
 void MediaPlayer::play_video(const Request& request) {
     const bool loop = request.kind == MediaKind::Animation;
     const double fps = video_fps(request.path);
@@ -690,6 +730,12 @@ void MediaPlayer::play_video(const Request& request) {
             return;
         }
 
+        // Un vídeo (no un GIF, que se repite sin fin) mientras corre: que no se apague la pantalla.
+        std::optional<KeepScreenOn> keep_screen;
+        if (!loop) {
+            keep_screen.emplace();
+        }
+
         size_t filled = 0;
         long frames = 0;
         FramePacer pacer(fps);
@@ -738,6 +784,8 @@ void MediaPlayer::play_video(const Request& request) {
                 position_ = position + static_cast<double>(frames) / fps;
             }
         }
+
+        keep_screen.reset(); // en pausa o acabado, la pantalla se apaga cuando toque
 
         // Una animación no sabe por dónde iba (se repite): al reanudar empieza otra vez.
         position = loop ? 0.0 : position + static_cast<double>(frames) / fps;
