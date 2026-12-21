@@ -256,7 +256,9 @@ Convenciones del aparato que la app respeta (documentadas en `CardputerZero/laun
   pausa, ni mandando al HDMI o a la tele) existe `$XDG_RUNTIME_DIR/zeropower-keep-screen` con el
   PID (`KeepScreenOn` en `media_player.cpp`); zeropowerd ≥ 0.2.3 no apaga la pantalla por tiempo
   mientras tanto. Antes, con «Screen timeout» de ZeroPower, un vídeo se quedaba a oscuras al minuto.
-  Release v0.8.1. **Sin instalar ni probar en `cpzero`** (no contestaba el 21-dic-2026).
+  Release v0.8.1, instalada en `cpzero`. Probado en el simulador que el fichero aparece al
+  reproducir y se borra en pausa y al salir; en el aparato, el lado de ZeroPower con el fichero
+  puesto a mano (ver su `CLAUDE.md`). Un vídeo de verdad en el aparato, sin probar.
 - **0.8.0 (27-nov-2026)**: la tecla A también lista los **aparatos USB y Bluetooth** de PipeWire
   por su nombre (Speaker → Headphones → HDMI → cada aparato → Speaker). Bruno lo pidió el 26-nov
   («¿saca el sonido por USB y Bluetooth?»).
